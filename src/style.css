@@ -1,0 +1,92 @@
+:root {
+  --panel-bg: rgba(8, 10, 12, 0.72);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --text: #d8e2dc;
+  --dim: #8a968f;
+  --ok: #6fdc8c;
+  --bad: #ff6b5b;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: var(--text);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+#app { position: fixed; inset: 0; }
+
+.panel {
+  position: fixed;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+#hud { top: 12px; left: 12px; }
+#hud pre { margin: 0; font: inherit; white-space: pre; }
+
+.lights { display: flex; gap: 6px; margin-top: 10px; }
+.light {
+  padding: 3px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: #555;
+  background: #1a1a1a;
+  border: 1px solid #333;
+}
+.light.on.blue { color: #001018; background: #5ab8ff; border-color: #9fd6ff; }
+.light.on.amber { color: #1a0f00; background: #ffb000; border-color: #ffd36b; }
+.light.on.red { color: #1a0000; background: #ff4a3a; border-color: #ff9a8f; }
+
+#help { bottom: 12px; left: 12px; max-width: 340px; color: var(--dim); }
+#help b { color: var(--text); }
+#help table { border-collapse: collapse; margin-top: 6px; }
+#help td { padding: 1px 10px 1px 0; }
+#help td:first-child { color: var(--text); white-space: nowrap; }
+#help p { margin: 8px 0 0; }
+
+#paused {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 14px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  letter-spacing: 0.2em;
+}
+
+#result {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 360px;
+  padding: 20px 26px;
+  font-size: 14px;
+}
+#result h1 { margin: 0 0 10px; font-size: 22px; letter-spacing: 0.06em; }
+#result .ok { color: var(--ok); }
+#result .bad { color: var(--bad); }
+#result p { margin: 4px 0; }
+#result table { margin-top: 12px; border-collapse: collapse; width: 100%; }
+#result td { padding: 2px 0; }
+#result td:last-child { text-align: right; }
+#result .hint { margin-top: 14px; color: var(--dim); }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 600px) {
+  .panel { font-size: 11px; }
+  #help { display: none; }
+}

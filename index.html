@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LEM — Lunar Landing</title>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="hud" class="panel">
+      <pre id="hud-data"></pre>
+      <div class="lights">
+        <span id="light-contact" class="light blue">CONTACT</span>
+        <span id="light-low" class="light amber">LOW LEVEL</span>
+        <span id="light-eng" class="light red">ENG STOP</span>
+      </div>
+    </div>
+
+    <div id="paused" hidden>PAUSED</div>
+
+    <div id="help" class="panel">
+      <b>Controls</b>
+      <table>
+        <tr><td>W / S</td><td>pitch down / up</td></tr>
+        <tr><td>A / D</td><td>roll left / right</td></tr>
+        <tr><td>Q / E</td><td>yaw left / right</td></tr>
+        <tr><td>↑ / ↓</td><td>throttle up / down</td></tr>
+        <tr><td>Shift</td><td>fine attitude and throttle</td></tr>
+        <tr><td>Space</td><td>engine stop</td></tr>
+        <tr><td>Mouse</td><td>drag to orbit, wheel to zoom</td></tr>
+        <tr><td>C</td><td>reset camera</td></tr>
+        <tr><td>P</td><td>pause</td></tr>
+        <tr><td>H</td><td>hide this help</td></tr>
+      </table>
+      <p>Throttle works 10–60 %. Pushing the lever past 65 % selects full thrust (FTP, 92.5 %).</p>
+    </div>
+
+    <div id="result" class="panel" hidden></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
